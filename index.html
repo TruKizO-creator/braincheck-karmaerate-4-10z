@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Braincheck — ķarmæraté™️ 4-10z</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Public+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+      :root{
+        --bg:#F4F2EC;
+        --bg-raise:#FFFFFF;
+        --bg-sink:#EAE7DC;
+        --ink:#1C1A15;
+        --ink-soft:#4A463C;
+        --ink-faint:#625D4E;
+        --line:#D8D3C4;
+        --line-strong:#B9B29E;
+        --gold:#7A5A0B;
+        --gold-bright:#F2B805;
+        --gold-wash:#FBF3D9;
+        --red:#B03024;
+        --blue:#2471A3;
+        --steel:#6E7B8B;
+        --chip:#EFECE2;
+        --shadow:0 1px 2px rgba(28,26,21,.06),0 8px 24px rgba(28,26,21,.07);
+        --radiance:conic-gradient(from 210deg,#F2B805,#FFD84D,#C0392B,#2471A3,#6E7B8B,#F2B805);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#101318;
+          --bg-raise:#181C23;
+          --bg-sink:#0B0E12;
+          --ink:#EDEAE0;
+          --ink-soft:#B9B4A6;
+          --ink-faint:#8B877B;
+          --blue:#6FB3E0;
+          --line:#2A2F3A;
+          --line-strong:#3D4453;
+          --gold:#F2B805;
+          --gold-wash:#2A2410;
+          --chip:#1F242E;
+          --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        *{animation:none!important;transition:none!important}
+      }
+      body{
+        margin:0;background:var(--bg);color:var(--ink);
+        font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+        font-size:16px;line-height:1.5;
+        -webkit-font-smoothing:antialiased;
+      }
+      a{color:var(--blue)}
+      /* ---------- Braincheck — ķarmæraté™️ 4-10z ----------
+         The puzzle-game layer below the dashboard, in its own container
+         — open from the start: five divergent 3D
+         mind-puzzles and a rotating training-questions round, on themes
+         and sessions from the record only. Display and
+         interactivity pieces — solve state is session-local, gates
+         nothing, holds no key, changes no lock state. */
+      .braincheck{padding:6px 12px 16px}
+      .bc-head{padding:8px 2px 4px}
+      .bc-kicker{
+        font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;font-weight:600;
+        letter-spacing:.15em;color:var(--gold);margin:0 0 2px;
+      }
+      .bc-title{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:26px;margin:0;line-height:1.15}
+      .bc-note{margin:6px 0 0;font-size:14px;line-height:1.55;color:var(--ink-soft);max-width:62ch}
+      .bc-score{
+        display:inline-block;margin:10px 0 0;font-family:"IBM Plex Mono",ui-monospace,monospace;
+        font-size:12.5px;font-weight:600;letter-spacing:.08em;color:var(--ink);
+        border:1.5px solid var(--line-strong);border-radius:999px;padding:4px 12px;background:var(--bg-raise);
+      }
+      .pz{
+        margin-top:14px;border:1px solid var(--line-strong);border-radius:10px;
+        background:var(--bg-raise);box-shadow:var(--shadow);padding:14px 16px 16px;
+      }
+      .pz h4{margin:0;font-size:16.5px;line-height:1.3}
+      .pz-how{margin:5px 0 0;font-size:14px;line-height:1.55;color:var(--ink-soft)}
+      .pz-state{margin:10px 0 0;font-size:13.5px;font-weight:700;color:var(--ink-soft)}
+      .pz-state.solved{color:var(--gold)}
+      .pz-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+      .pz-btns button,.pz-reset{
+        font:inherit;font-weight:700;font-size:13px;min-height:38px;padding:7px 13px;
+        border-radius:7px;border:1.5px solid var(--line-strong);background:var(--bg);
+        color:var(--ink);cursor:pointer;
+      }
+      .pz-btns button:hover,.pz-btns button:focus-visible,
+      .pz-reset:hover,.pz-reset:focus-visible{border-color:var(--gold);color:var(--gold)}
+      .pz-stage{
+        margin-top:14px;border-radius:10px;padding:18px 10px;
+        background:radial-gradient(circle at 50% 32%,#1E3A56,#050B12 80%);
+        border:1px solid rgba(201,162,75,.7);box-shadow:inset 0 0 14px rgba(0,0,0,.5);
+        display:flex;flex-direction:column;align-items:center;gap:10px;overflow:hidden;
+      }
+      /* The correspondence cube — a true CSS 3D cube. */
+      .cube-scene{perspective:720px;padding:16px 0 10px}
+      .cube{
+        position:relative;width:118px;height:118px;flex:none;
+        transform-style:preserve-3d;transition:transform .55s ease;
+      }
+      .cf{
+        position:absolute;inset:0;display:grid;place-items:center;text-align:center;
+        font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px;font-weight:600;
+        letter-spacing:.1em;color:#F2EAD9;padding:6px;
+        background:linear-gradient(160deg,rgba(30,58,86,.96),rgba(5,11,18,.97));
+        border:1.5px solid rgba(228,200,126,.85);border-radius:6px;
+        backface-visibility:hidden;
+      }
+      .cf-top{color:#FFD84D}
+      .cf-front{transform:rotateY(0deg) translateZ(59px)}
+      .cf-back{transform:rotateY(180deg) translateZ(59px)}
+      .cf-right{transform:rotateY(90deg) translateZ(59px)}
+      .cf-left{transform:rotateY(-90deg) translateZ(59px)}
+      .cf-top{transform:rotateX(90deg) translateZ(59px)}
+      .cf-bottom{transform:rotateX(-90deg) translateZ(59px)}
+      /* The Champion Within ring and the four chambers wheel — tilted 3D discs. */
+      .disc-scene{perspective:720px;padding:8px 0 2px;position:relative}
+      .disc-tilt{transform:rotateX(16deg);transform-style:preserve-3d}
+      .disc{
+        position:relative;width:232px;height:232px;flex:none;border-radius:50%;
+        transition:transform .55s ease;
+      }
+      .disc-ring{
+        background:radial-gradient(circle,#0D1B2A 0 34%,transparent 35%),
+          conic-gradient(from -45deg,rgba(228,200,126,.28) 0 25%,rgba(34,211,238,.16) 0 50%,rgba(228,200,126,.28) 0 75%,rgba(34,211,238,.16) 0 100%);
+        border:1.5px solid rgba(228,200,126,.85);box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 0 18px rgba(0,0,0,.55);
+      }
+      .disc-wheel{
+        background:conic-gradient(from -45deg,#31572C 0 25%,#7A5A0B 0 50%,#8C2F1B 0 75%,#1E3A56 0 100%);
+        border:1.5px solid rgba(228,200,126,.85);box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 0 18px rgba(0,0,0,.55);
+      }
+      .disc-chip{
+        position:absolute;left:50%;top:50%;width:76px;margin:-14px 0 0 -38px;text-align:center;
+        font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;font-weight:600;
+        letter-spacing:.05em;color:#F2EAD9;line-height:1.3;
+        text-shadow:0 1px 3px rgba(0,0,0,.8);
+      }
+      .disc-chip .dc-dates{display:block;font-size:10.5px;letter-spacing:.03em;color:#E4C87E}
+      .disc-center{
+        position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;
+        font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
+        letter-spacing:.1em;color:#FFD84D;line-height:1.45;pointer-events:none;width:74px;
+      }
+      .disc-pointer{
+        font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;font-weight:600;
+        letter-spacing:.12em;color:#FACC15;
+      }
+      /* The threefold weave — three strands taken in turn. */
+      .weave-viz{display:flex;flex-direction:column;gap:8px;width:100%;max-width:430px}
+      .weave-row{
+        display:flex;align-items:center;gap:10px;border:1px solid rgba(228,200,126,.4);
+        border-radius:8px;padding:8px 10px;background:rgba(5,11,18,.55);
+      }
+      .weave-row .w-name{
+        font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;font-weight:600;
+        letter-spacing:.07em;color:#F2EAD9;flex:1 1 auto;line-height:1.35;
+      }
+      .weave-pips{display:flex;gap:5px;flex:none}
+      .weave-pips i{width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(228,200,126,.7);display:block}
+      .weave-pips i.on{background:#F2B805;border-color:#F2B805}
+      .weave-row.done{border-color:#F2B805}
+      /* The 5ñ5 markers — five markers on a tilted board. */
+      .board-scene{perspective:760px;width:100%;display:flex;justify-content:center;padding:6px 0 2px}
+      .board5{
+        position:relative;width:min(400px,100%);height:190px;flex:none;
+        transform:rotateX(22deg);transform-style:preserve-3d;
+        background:linear-gradient(160deg,rgba(30,58,86,.9),rgba(5,11,18,.95));
+        border:1.5px solid rgba(228,200,126,.7);border-radius:10px;
+        box-shadow:0 14px 26px rgba(0,0,0,.45);
+      }
+      .marker5{
+        position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;
+        font:inherit;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:16px;font-weight:600;
+        color:#F2EAD9;background:radial-gradient(circle at 50% 34%,#1E3A56,#050B12 76%);
+        border:1.5px solid rgba(228,200,126,.85);cursor:pointer;
+        box-shadow:0 4px 10px rgba(0,0,0,.5);
+      }
+      .marker5:hover,.marker5:focus-visible{border-color:#FFD84D;color:#FFD84D}
+      .marker5.lit{background:radial-gradient(circle at 50% 34%,#F2B805,#7A5A0B 78%);color:#14100A;border-color:#FFD84D}
+      /* The game's promotion — mirrored from the Legacy Locker Vault
+         entrance: the game as the opener to each department's vault
+         entry, and the rotating training-questions round drawn exactly
+         from the instructional sessions on file. Presentation and
+         human-verification layer only — the vault's single server-side
+         password verification remains the actual gate. */
+      .bc-vault{
+        margin-top:14px;border:1px solid var(--gold);border-radius:10px;
+        background:var(--bg-raise);box-shadow:var(--shadow);padding:14px 16px 16px;
+      }
+      .bc-vault .bv-kicker{
+        font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;font-weight:600;
+        letter-spacing:.13em;color:var(--gold);margin:0 0 4px;
+      }
+      .bc-vault h4{margin:0;font-size:17px;line-height:1.3}
+      .bc-play{
+        display:inline-block;margin-top:11px;font-weight:700;font-size:14.5px;min-height:42px;
+        padding:9px 16px;border-radius:8px;border:1.5px solid var(--gold);
+        background:var(--gold-wash);color:var(--ink);text-decoration:none;
+      }
+      .bc-play:hover,.bc-play:focus-visible{color:var(--gold)}
+      .bc-vault .bv-line{margin:9px 0 0;font-size:14px;line-height:1.55;color:var(--ink-soft);max-width:62ch}
+      .bc-vault .bv-line b{color:var(--ink)}
+      .bc-depts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+      .bc-depts li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+      .bc-depts .code{
+        font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;font-weight:600;
+        letter-spacing:.07em;color:var(--ink);border:1.5px solid var(--line-strong);
+        border-radius:6px;padding:2px 8px;background:var(--bg);flex:none;
+      }
+      .bc-depts .dept{font-weight:700;color:var(--ink)}
+      .bc-vault .bv-limits{
+        margin:13px 0 0;font-size:13.5px;line-height:1.55;color:var(--ink-soft);
+        border:1px dashed var(--line-strong);border-radius:8px;background:var(--bg-sink);padding:9px 12px;
+      }
+      .bc-vault .bv-limits b{color:var(--ink)}
+      /* The progression rail — the ladder of record, lit answer by
+         answer: each completed alignment fills the next marker and moves
+         the player's shown standing forward along the ladder; the
+         just-earned rung flashes as it lands, and the next step to
+         promotion stays named in a lit box at all times. Game standing
+         only — the rail grants no enrollment, promotion, or rank. */
+      .bc-rail{
+        margin-top:14px;border:1.5px solid var(--gold);border-radius:10px;
+        background:var(--bg-raise);box-shadow:var(--shadow);padding:14px 16px 15px;
+      }
+      .bcr-kicker{
+        font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;font-weight:600;
+        letter-spacing:.14em;color:var(--gold);margin:0 0 4px;
+      }
+      .bcr-open{margin:0;font-size:14px;line-height:1.55;color:var(--ink-soft)}
+      .bcr-open b{color:var(--ink)}
+      .bcr-standing{margin:10px 0 0;font-size:15.5px;font-weight:700;line-height:1.45}
+      .bcr-ladder{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
+      .bcr-rung{
+        display:flex;gap:11px;align-items:flex-start;padding:8px 10px;border-radius:8px;
+        border:1.5px solid transparent;
+      }
+      .bcr-dot{
+        width:15px;height:15px;border-radius:50%;flex:none;margin-top:3px;
+        border:2px solid var(--line-strong);background:var(--bg);
+      }
+      .bcr-rung.done .bcr-dot,.bcr-rung.is-here .bcr-dot{background:var(--gold);border-color:var(--gold)}
+      .bcr-rung.is-here{border-color:var(--gold);background:var(--gold-wash)}
+      .bcr-rung.just-earned{animation:bcrFlash 1.8s ease}
+      @keyframes bcrFlash{
+        0%,55%{box-shadow:0 0 0 3px var(--gold)}
+        100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}
+      }
+      .bcr-name{display:block;font-weight:700;font-size:15px;line-height:1.35}
+      .bcr-detail{display:block;font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
+      .bcr-pips{display:flex;gap:5px;margin-top:6px}
+      .bcr-pips i{width:24px;height:8px;border-radius:99px;border:1.5px solid var(--line-strong);display:block}
+      .bcr-pips i.on{background:var(--gold);border-color:var(--gold)}
+      .bcr-pips i.just-lit{animation:bcrPipFlash 1.4s ease}
+      @keyframes bcrPipFlash{
+        0%,55%{box-shadow:0 0 0 3px var(--gold)}
+        100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}
+      }
+      .bcr-exemplar{border-top:1px dashed var(--line-strong);border-radius:0;margin-top:4px;padding-top:10px}
+      .bcr-next{
+        margin:13px 0 0;border:1.5px solid var(--gold);border-radius:8px;
+        background:var(--gold-wash);padding:10px 12px;font-size:14.5px;line-height:1.55;
+      }
+      .bcr-honest{margin:11px 0 0;font-size:13px;line-height:1.55;color:var(--ink-soft)}
+      .bcr-honest b{color:var(--ink)}
+      @media (prefers-reduced-motion: reduce){
+        .bcr-rung.just-earned,.bcr-pips i.just-lit{animation:none}
+      }
+      /* Puzzle 6 — the training questions. */
+      .qz{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+      .qz-q{border-top:1px solid var(--line);padding-top:12px}
+      .qz-q:first-child{border-top:none;padding-top:0}
+      .qz-text{margin:0;font-size:15px;font-weight:700;line-height:1.45}
+      .qz-src{
+        margin:4px 0 0;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;
+        letter-spacing:.05em;color:var(--ink-faint);
+      }
+      .qz-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+      .qz-opts button{
+        font:inherit;font-weight:600;font-size:13.5px;min-height:38px;padding:7px 13px;
+        border-radius:7px;border:1.5px solid var(--line-strong);background:var(--bg);
+        color:var(--ink);cursor:pointer;text-align:left;
+      }
+      .qz-opts button:hover,.qz-opts button:focus-visible{border-color:var(--gold);color:var(--gold)}
+      .qz-opts button.right{border-color:var(--gold);background:var(--gold-wash);color:var(--ink)}
+      .qz-feed{margin:7px 0 0;font-size:13.5px;font-weight:700;color:var(--ink-soft)}
+      .qz-feed.right{color:var(--gold)}
+</style>
+</head>
+<body>
+<main class="wrap">
+        <section class="braincheck" id="braincheck" aria-label="Braincheck — ķarmæraté™️ 4-10z">
+          <div class="bc-head">
+            <p class="bc-kicker">BRAINCHECK</p>
+            <h3 class="bc-title">ķarmæraté™️ 4-10z</h3>
+            <p class="bc-note">Five divergent 3D mind-puzzles and a rotating round of training questions, on themes and sessions from the record only. These are display and interactivity pieces: the solve state lives in this browser session only and is kept nowhere else. The braincheck gates nothing, holds no key, and changes no lock state.</p>
+            <p class="bc-score" id="bcScore" aria-live="polite">0 of 6 aligned</p>
+          </div>
+
+          <!-- The progression rail — the ladder of record, lit answer by
+               answer (Bradley, Nov 26, 2026): every completed alignment
+               fills the next marker on the rail and moves the player's
+               shown standing forward; the next step to promotion stays
+               named and lit at all times. Game standing only — it grants
+               no enrollment, promotion, or rank; those stand in the
+               program record. -->
+          <div class="bc-rail" aria-label="Your progression — the ladder of record and your next step to promotion">
+            <p class="bcr-kicker">YOUR PATH · STEPS TO PROMOTION</p>
+            <p class="bcr-open"><b>Open from the start.</b> No key, no password, no sign-in lane, and nothing else to complete first — the puzzles below are live the moment you arrive, and each one you align lights your next step on this rail.</p>
+            <p class="bcr-standing" id="bcStanding" aria-live="polite">Your standing in the game: <b>Enrollment</b> — 0 of 6 aligned.</p>
+            <ol class="bcr-ladder">
+              <li class="bcr-rung is-here" data-rung="0">
+                <span class="bcr-dot" aria-hidden="true"></span>
+                <span class="bcr-body">
+                  <span class="bcr-name">Enrollment</span>
+                  <span class="bcr-detail">Where the path begins — every player starts here.</span>
+                </span>
+              </li>
+              <li class="bcr-rung" data-rung="1">
+                <span class="bcr-dot" aria-hidden="true"></span>
+                <span class="bcr-body">
+                  <span class="bcr-name">WealthCare Artisan 💸</span>
+                  <span class="bcr-detail">One shoulder stripe · stack patch with no sensei badging · 💸 on the lapels</span>
+                  <span class="bcr-pips" aria-hidden="true"><i></i><i></i></span>
+                </span>
+              </li>
+              <li class="bcr-rung" data-rung="2">
+                <span class="bcr-dot" aria-hidden="true"></span>
+                <span class="bcr-body">
+                  <span class="bcr-name">WealthCare Professor 📚</span>
+                  <span class="bcr-detail">Two shoulder stripes · scholar lapels · 📚 the lapel note</span>
+                  <span class="bcr-pips" aria-hidden="true"><i></i><i></i></span>
+                </span>
+              </li>
+              <li class="bcr-rung" data-rung="3">
+                <span class="bcr-dot" aria-hidden="true"></span>
+                <span class="bcr-body">
+                  <span class="bcr-name">WealthCare Sensei 🥋</span>
+                  <span class="bcr-detail">Three shoulder stripes · the same look minus the G⚡️M · 🥋 the lapel note</span>
+                  <span class="bcr-pips" aria-hidden="true"><i></i><i></i></span>
+                </span>
+              </li>
+              <li class="bcr-rung bcr-exemplar" data-rung="4">
+                <span class="bcr-dot" aria-hidden="true"></span>
+                <span class="bcr-body">
+                  <span class="bcr-name">Grand Master Sensei — G⚡️M</span>
+                  <span class="bcr-detail">The exemplar the path leads toward — Bradley&rsquo;s alone. The game never awards it.</span>
+                </span>
+              </li>
+            </ol>
+            <p class="bcr-next" id="bcNextStep" aria-live="polite"><b>NEXT STEP TO PROMOTION — WealthCare Artisan 💸</b> · one shoulder stripe · stack patch with no sensei badging · 💸 on the lapels. <b>2 more aligned</b> to stand there.</p>
+            <p class="bcr-honest">This rail shows your path and your steps to promotion <b>inside the game only</b>. It does not itself grant enrollment, promotion, or rank — those stand in the program record. The entry gates of record stand untouched by the game standing open: <b>Step 1 triage, then Step 2 the password, sent by text, and the vault&rsquo;s server-side verification</b>.</p>
+          </div>
+
+          <!-- The game's promotion — as it stands at the Legacy Locker
+               Vault entrance: the game is the opener to each
+               department's vault entry, department by department.
+               Presentation and human-verification layer only. -->
+          <div class="bc-vault" aria-label="The game — puzzle open the vault entry to each department">
+            <p class="bv-kicker">HUMAN VERIFICATION · THE ROUTE OF ACCESS · A GAME OF MIND PUZZLES 🧩</p>
+            <h4>The Game — Puzzle Open the Vault Entry</h4>
+            <a class="bc-play" href="../legacy-locker-vault/">🧩 Play the Game — Mind Puzzles: Puzzle Open the Vault Entry</a>
+            <p class="bv-line">The featured game sits directly below the vault&rsquo;s door — <b>play it at will</b>. One door. Every department keeps its own code. The game presents as <b>the opener to each department&rsquo;s vault entry</b>, department by department:</p>
+            <ul class="bc-depts">
+              <li><span class="code">LEGACY01</span><span class="dept">Legacy Locker Vault</span><span>— the game puzzle-opens this department&rsquo;s vault entry.</span></li>
+              <li><span class="code">SHOWCASE01</span><span class="dept">The Decks</span><span>— the game puzzle-opens this department&rsquo;s vault entry.</span></li>
+              <li><span class="code">SESSIONS01</span><span class="dept">Today&rsquo;s Sessions</span><span>— the game puzzle-opens this department&rsquo;s vault entry.</span></li>
+              <li><span class="code">CROSSFIT01</span><span class="dept">Seasonal CrossFit Program</span><span>— the game puzzle-opens this department&rsquo;s vault entry.</span></li>
+              <li><span class="code">LEDGER01</span><span class="dept">Ledger &amp; Records</span><span>— the game puzzle-opens this department&rsquo;s vault entry.</span></li>
+              <li><span class="code">CLUB01</span><span class="dept">WealthClub Associate&rsquo;s</span><span>— the game puzzle-opens this department&rsquo;s vault entry.</span></li>
+              <li><span class="code">DOJO01</span><span class="dept">WealthDojo LtD Partner&rsquo;s</span><span>— the game puzzle-opens this department&rsquo;s vault entry.</span></li>
+            </ul>
+            <p class="bv-limits"><b>Honest limits, as on the vault face:</b> this game is the <b>human-verification / presentation layer</b> of the entry flow, and the display workflow for the access path. Playing it opens the display only — it does not replace the gate: <b>the vault&rsquo;s single server-side password verification remains the actual gate</b> for every department.</p>
+          </div>
+
+          <article class="pz" aria-label="Puzzle 1 — the correspondence cube">
+            <h4>1 · The Correspondence Cube</h4>
+            <p class="pz-how">Above as below — within as without. Turn and tilt the cube until <b>ABOVE</b> rides on top and <b>WITHIN</b> faces you.</p>
+            <div class="pz-stage">
+              <div class="cube-scene" aria-hidden="true">
+                <div class="cube" id="bcCube">
+                  <div class="cf cf-front">WITHIN</div>
+                  <div class="cf cf-back">WITHOUT</div>
+                  <div class="cf cf-right">MINDSET</div>
+                  <div class="cf cf-left">HARD WORK</div>
+                  <div class="cf cf-top">ABOVE</div>
+                  <div class="cf cf-bottom">BELOW</div>
+                </div>
+              </div>
+            </div>
+            <div class="pz-btns">
+              <button type="button" data-cube="left">◀ Turn left</button>
+              <button type="button" data-cube="right">Turn right ▶</button>
+              <button type="button" data-cube="fwd">Tilt forward ▲</button>
+              <button type="button" data-cube="back">Tilt back ▼</button>
+              <button type="button" class="pz-reset" data-reset="cube">Reset</button>
+            </div>
+            <p class="pz-state" id="pzState-cube" aria-live="polite">Not yet aligned.</p>
+          </article>
+
+          <article class="pz" aria-label="Puzzle 2 — the Champion Within ring">
+            <h4>2 · The Champion Within Ring</h4>
+            <p class="pz-how">The Champion Within stands within and without, ringed by its four words. Rotate the ring until <b>MINDSET</b> stands at the top, with GRIT · PURPOSE · HARD WORK following in their recorded order.</p>
+            <div class="pz-stage">
+              <span class="disc-pointer" aria-hidden="true">▼ TOP</span>
+              <div class="disc-scene" aria-hidden="true">
+                <div class="disc-tilt">
+                  <div class="disc disc-ring" id="bcRing">
+                    <span class="disc-chip" data-chip>MINDSET</span>
+                    <span class="disc-chip" data-chip>GRIT</span>
+                    <span class="disc-chip" data-chip>PURPOSE</span>
+                    <span class="disc-chip" data-chip>HARD WORK</span>
+                  </div>
+                </div>
+                <span class="disc-center">CHAMPION WITHIN</span>
+              </div>
+            </div>
+            <div class="pz-btns">
+              <button type="button" data-ring="-1">◀ Rotate back</button>
+              <button type="button" data-ring="1">Rotate forward ▶</button>
+              <button type="button" class="pz-reset" data-reset="ring">Reset</button>
+            </div>
+            <p class="pz-state" id="pzState-ring" aria-live="polite">Not yet aligned.</p>
+          </article>
+
+          <article class="pz" aria-label="Puzzle 3 — the four chambers wheel">
+            <h4>3 · The Four Chambers Wheel</h4>
+            <p class="pz-how">The academic calendar in full, 1–4. Turn the wheel until the chamber in session — <b>LiT7, Winter, Root &amp; Ember</b> — stands at the top, in session, with the year running in order behind it.</p>
+            <div class="pz-stage">
+              <span class="disc-pointer" aria-hidden="true">▼ IN SESSION</span>
+              <div class="disc-scene" aria-hidden="true">
+                <div class="disc-tilt">
+                  <div class="disc disc-wheel" id="bcWheel">
+                    <span class="disc-chip" data-chip>LiT7<span class="dc-dates">NOV 17 – FEB 14</span></span>
+                    <span class="disc-chip" data-chip>GrD8<span class="dc-dates">FEB 15 – MAY 15</span></span>
+                    <span class="disc-chip" data-chip>DvN9<span class="dc-dates">MAY 16 – AUG 13</span></span>
+                    <span class="disc-chip" data-chip>S°S<span class="dc-dates">AUG 14 – NOV 11</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="pz-btns">
+              <button type="button" data-wheel="-1">◀ Turn back</button>
+              <button type="button" data-wheel="1">Turn forward ▶</button>
+              <button type="button" class="pz-reset" data-reset="wheel">Reset</button>
+            </div>
+            <p class="pz-state" id="pzState-wheel" aria-live="polite">Not yet aligned.</p>
+          </article>
+
+          <article class="pz" aria-label="Puzzle 4 — the threefold weave">
+            <h4>4 · The Threefold Weave</h4>
+            <p class="pz-how">One code, three strands — every band carries its three strands together: the chakra, its hermetic principle, and its type of love. Weave them in turn, three passes: tap <b>the chakra</b>, then <b>its hermetic principle</b>, then <b>its type of love</b>, and repeat.</p>
+            <div class="pz-stage">
+              <div class="weave-viz" aria-hidden="true">
+                <div class="weave-row" data-wrow="0"><span class="w-name">STRAND 1 · THE CHAKRA</span><span class="weave-pips"><i></i><i></i><i></i></span></div>
+                <div class="weave-row" data-wrow="1"><span class="w-name">STRAND 2 · ITS HERMETIC PRINCIPLE</span><span class="weave-pips"><i></i><i></i><i></i></span></div>
+                <div class="weave-row" data-wrow="2"><span class="w-name">STRAND 3 · ITS TYPE OF LOVE</span><span class="weave-pips"><i></i><i></i><i></i></span></div>
+              </div>
+            </div>
+            <div class="pz-btns">
+              <button type="button" data-weave="0">The chakra</button>
+              <button type="button" data-weave="1">Its hermetic principle</button>
+              <button type="button" data-weave="2">Its type of love</button>
+              <button type="button" class="pz-reset" data-reset="weave">Reset</button>
+            </div>
+            <p class="pz-state" id="pzState-weave" aria-live="polite">The weave is open — 0 of 3 passes woven.</p>
+          </article>
+
+          <article class="pz" aria-label="Puzzle 5 — the 5ñ5 markers">
+            <h4>5 · The 5ñ5 Markers</h4>
+            <p class="pz-how">Five markers on the board. Take them in their rising order — <b>1, 2, 3, 4, 5</b>. A marker taken out of order puts the board back at the start.</p>
+            <div class="pz-stage">
+              <div class="board-scene">
+                <div class="board5" id="bcBoard" role="group" aria-label="The 5ñ5 board — tap the markers in rising order, 1 to 5">
+                  <button type="button" class="marker5" data-marker="1" style="left:16%;top:26%" aria-label="Marker 1">1</button>
+                  <button type="button" class="marker5" data-marker="2" style="left:52%;top:64%" aria-label="Marker 2">2</button>
+                  <button type="button" class="marker5" data-marker="3" style="left:84%;top:22%" aria-label="Marker 3">3</button>
+                  <button type="button" class="marker5" data-marker="4" style="left:30%;top:78%" aria-label="Marker 4">4</button>
+                  <button type="button" class="marker5" data-marker="5" style="left:70%;top:84%" aria-label="Marker 5">5</button>
+                </div>
+              </div>
+            </div>
+            <div class="pz-btns">
+              <span class="pz-how" style="margin:0">Tap the markers on the board itself, in order.</span>
+              <button type="button" class="pz-reset" data-reset="markers">Reset</button>
+            </div>
+            <p class="pz-state" id="pzState-markers" aria-live="polite">No markers lit — begin at 1.</p>
+          </article>
+
+          <article class="pz" aria-label="Puzzle 6 — the training questions">
+            <h4>6 · The Training Questions</h4>
+            <p class="pz-how">Different questions across plays, fitting the training program and drawn <b>exactly from the instructional sessions on file</b> — the Coursework Map / Seasonal Overview, the Academe&rsquo;s To-Shin-Do lesson lists (open courses only), and the NASM chamber mappings. Every question names its source; answer as the session records it. <b>New round</b> rotates the pool, so a different set of questions stands each play.</p>
+            <div class="qz" id="bcQuiz"></div>
+            <div class="pz-btns">
+              <button type="button" id="qzNewRound">New round — different questions</button>
+              <button type="button" class="pz-reset" data-reset="quiz">Reset</button>
+            </div>
+            <p class="pz-state" id="pzState-quiz" aria-live="polite">Round standing — 0 of 6 answered as recorded.</p>
+          </article>
+        </section>
+</main>
+<script>
+      /* ---------- Braincheck — ķarmæraté™️ 4-10z ----------
+         The puzzle-game layer in the bug's panel, below the dashboard —
+         open from the start: this script wires the game at page load and
+         nothing in the hub's lock state stands in front of it. Five
+         divergent 3D
+         mind-puzzles and a rotating training-questions round, on themes
+         and sessions from the record only. Display and
+         interactivity pieces: all solve state is held in memory for this
+         browser session only — nothing is saved, sent, or kept anywhere
+         else — and the braincheck gates nothing, holds no key, and changes
+         no lock state. ---------- */
+      (function () {
+        var scoreEl = document.getElementById('bcScore');
+        if (!scoreEl) return;
+        var solved = { cube: false, ring: false, wheel: false, weave: false, markers: false, quiz: false };
+        function refreshScore() {
+          var n = 0;
+          for (var k in solved) if (solved[k]) n++;
+          scoreEl.textContent = n + ' of 6 aligned';
+          refreshRail(n);
+        }
+        /* ----- The progression rail -----
+           The ladder of record, lit answer by answer: the six alignments
+           fill the rail's markers in order — two to a promotion — and the
+           shown standing moves Enrollment → WealthCare Artisan 💸 →
+           WealthCare Professor 📚 → WealthCare Sensei 🥋 as they land.
+           The just-earned rung flashes and the newly lit marker flashes
+           with it, so each completion visibly registers; the next step
+           to promotion is named at all times. The Grand Master Sensei
+           (G⚡️M) stands at the top as the exemplar the path leads
+           toward — Bradley's alone; the game never awards it. Standing
+           on this rail is the game's own display only: it grants no
+           enrollment, promotion, or rank. ----- */
+        var railStanding = document.getElementById('bcStanding');
+        var railNext = document.getElementById('bcNextStep');
+        var railRungs = document.querySelectorAll('.bcr-rung');
+        var RUNG_NAMES = ['Enrollment', 'WealthCare Artisan 💸', 'WealthCare Professor 📚', 'WealthCare Sensei 🥋'];
+        var prevRungIdx = 0;
+        function rungIdxFor(n) { return n >= 6 ? 3 : n >= 4 ? 2 : n >= 2 ? 1 : 0; }
+        function nextStepHTML(idx, n) {
+          if (idx === 0) return '<b>NEXT STEP TO PROMOTION — WealthCare Artisan 💸</b> · one shoulder stripe · stack patch with no sensei badging · 💸 on the lapels. <b>' + (2 - n) + ' more aligned</b> to stand there.';
+          if (idx === 1) return '<b>NEXT STEP TO PROMOTION — WealthCare Professor 📚</b> · two shoulder stripes · scholar lapels · 📚 the lapel note. <b>' + (4 - n) + ' more aligned</b> to stand there.';
+          if (idx === 2) return '<b>NEXT STEP TO PROMOTION — WealthCare Sensei 🥋</b> · three shoulder stripes · the same look minus the G⚡️M · 🥋 the lapel note. <b>' + (6 - n) + ' more aligned</b> to stand there.';
+          return '<b>TOP OF THE GAME&rsquo;S PATH — WealthCare Sensei 🥋 stands reached.</b> Above it stands the Grand Master Sensei exemplar — <b>G⚡️M, Bradley&rsquo;s alone</b>: the path leads toward it, and the game awards nothing beyond Sensei.';
+        }
+        function refreshRail(n) {
+          var idx = rungIdxFor(n);
+          railRungs.forEach(function (li) {
+            var r = parseInt(li.getAttribute('data-rung'), 10);
+            li.classList.toggle('done', r >= 1 && r <= idx);
+            li.classList.toggle('is-here', r === idx);
+            if (r === idx && idx > prevRungIdx) {
+              li.classList.remove('just-earned');
+              void li.offsetWidth;
+              li.classList.add('just-earned');
+            }
+            li.querySelectorAll('.bcr-pips i').forEach(function (pip, j) {
+              var on = r >= 1 && (n - (r - 1) * 2) > j;
+              var was = pip.classList.contains('on');
+              pip.classList.toggle('on', !!on);
+              if (on && !was) {
+                pip.classList.remove('just-lit');
+                void pip.offsetWidth;
+                pip.classList.add('just-lit');
+              }
+            });
+          });
+          if (railStanding) railStanding.innerHTML = 'Your standing in the game: <b>' + RUNG_NAMES[idx] + '</b> — ' + n + ' of 6 aligned.';
+          if (railNext) railNext.innerHTML = nextStepHTML(idx, n);
+          prevRungIdx = idx;
+        }
+        function setState(id, done, text) {
+          var el = document.getElementById('pzState-' + id);
+          if (!el) return;
+          el.textContent = text;
+          el.classList.toggle('solved', !!done);
+        }
+        function mark(id, done) {
+          solved[id] = done;
+          refreshScore();
+        }
+        document.querySelectorAll('[data-reset]').forEach(function (b) {
+          b.addEventListener('click', function () { resets[b.getAttribute('data-reset')](); });
+        });
+        var resets = {};
+
+        /* ----- 1 · The correspondence cube -----
+           Orientation is tracked as two quarter-turn angles; the world
+           direction of each face is computed with the same rotation
+           matrices CSS applies, so the solved check reads the cube exactly
+           as it is drawn: ABOVE on top, WITHIN facing the viewer. */
+        var cube = document.getElementById('bcCube');
+        var CUBE_START = { rx: 0, ry: 180 };
+        var cubeState = { rx: CUBE_START.rx, ry: CUBE_START.ry };
+        var NORMALS = {
+          ABOVE: [0, -1, 0], BELOW: [0, 1, 0], WITHIN: [0, 0, 1],
+          WITHOUT: [0, 0, -1], MINDSET: [1, 0, 0], HARDWORK: [-1, 0, 0]
+        };
+        function rotY(v, deg) {
+          var r = deg * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+          return [v[0] * c + v[2] * s, v[1], -v[0] * s + v[2] * c];
+        }
+        function rotX(v, deg) {
+          var r = deg * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+          return [v[0], v[1] * c - v[2] * s, v[1] * s + v[2] * c];
+        }
+        function worldNormal(name) {
+          var v = rotY(NORMALS[name], cubeState.ry);
+          v = rotX(v, cubeState.rx);
+          return [Math.round(v[0]), Math.round(v[1]), Math.round(v[2])];
+        }
+        function cubeRender() {
+          if (cube) cube.style.transform = 'rotateX(' + cubeState.rx + 'deg) rotateY(' + cubeState.ry + 'deg)';
+          var up = worldNormal('ABOVE'), front = worldNormal('WITHIN');
+          var done = up[0] === 0 && up[1] === -1 && up[2] === 0 && front[0] === 0 && front[1] === 0 && front[2] === 1;
+          mark('cube', done);
+          setState('cube', done, done
+            ? 'Aligned ✓ — ABOVE rides on top, WITHIN faces you: above as below, within as without.'
+            : 'Not yet aligned — ABOVE is not on top with WITHIN facing you.');
+        }
+        document.querySelectorAll('[data-cube]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var d = b.getAttribute('data-cube');
+            if (d === 'left') cubeState.ry -= 90;
+            else if (d === 'right') cubeState.ry += 90;
+            else if (d === 'fwd') cubeState.rx -= 90;
+            else if (d === 'back') cubeState.rx += 90;
+            cubeRender();
+          });
+        });
+        resets.cube = function () { cubeState = { rx: CUBE_START.rx, ry: CUBE_START.ry }; cubeRender(); };
+        cubeRender();
+
+        /* ----- 2 · The Champion Within ring & 3 · the four chambers wheel -----
+           Both are quarter-turn discs: chips stand at 0/90/180/270 in their
+           recorded order, and the disc is aligned when its first chip
+           stands at the top again. */
+        function makeDisc(id, startRot, doneText, openText) {
+          var disc = document.getElementById(id);
+          if (!disc) return null;
+          var chips = disc.querySelectorAll('[data-chip]');
+          chips.forEach(function (chip, i) {
+            chip.style.transform = 'rotate(' + (i * 90) + 'deg) translateY(-78px) rotate(' + (-i * 90) + 'deg)';
+          });
+          var rot = startRot;
+          function render() {
+            disc.style.transform = 'rotate(' + rot + 'deg)';
+            var done = ((rot % 360) + 360) % 360 === 0;
+            mark(id === 'bcRing' ? 'ring' : 'wheel', done);
+            setState(id === 'bcRing' ? 'ring' : 'wheel', done, done ? doneText : openText);
+          }
+          render();
+          return {
+            turn: function (dir) { rot += dir * 90; render(); },
+            reset: function () { rot = startRot; render(); }
+          };
+        }
+        var ring = makeDisc('bcRing', 90,
+          'Aligned ✓ — MINDSET at the top, GRIT · PURPOSE · HARD WORK following in order, the Champion Within within and without.',
+          'Not yet aligned — MINDSET does not stand at the top.');
+        var wheel = makeDisc('bcWheel', 270,
+          'Aligned ✓ — LiT7 stands in session at the top, the calendar running 1–4 in order behind it.',
+          'Not yet aligned — LiT7 does not stand at the top.');
+        document.querySelectorAll('[data-ring]').forEach(function (b) {
+          b.addEventListener('click', function () { if (ring) ring.turn(parseInt(b.getAttribute('data-ring'), 10)); });
+        });
+        document.querySelectorAll('[data-wheel]').forEach(function (b) {
+          b.addEventListener('click', function () { if (wheel) wheel.turn(parseInt(b.getAttribute('data-wheel'), 10)); });
+        });
+        resets.ring = function () { if (ring) ring.reset(); };
+        resets.wheel = function () { if (wheel) wheel.reset(); };
+
+        /* ----- 4 · The threefold weave -----
+           The strands are taken in turn — chakra, principle, love — for
+           three passes. A strand taken out of turn does not break the
+           weave; it simply does not take. */
+        var weaveProgress = 0;
+        var weaveRows = document.querySelectorAll('[data-wrow]');
+        function weaveRender() {
+          weaveRows.forEach(function (row, i) {
+            var mine = 0;
+            for (var p = 0; p < 3; p++) if (weaveProgress > p * 3 + i) mine++;
+            var pips = row.querySelectorAll('.weave-pips i');
+            pips.forEach(function (pip, j) { pip.classList.toggle('on', j < mine); });
+            row.classList.toggle('done', mine === 3);
+          });
+          var done = weaveProgress >= 9;
+          mark('weave', done);
+          var passesDone = Math.floor(weaveProgress / 3);
+          setState('weave', done, done
+            ? 'Woven ✓ — one code, three strands, carried together through three passes.'
+            : 'The weave is open — ' + passesDone + ' of 3 passes woven. Next in turn: ' +
+              ['the chakra', 'its hermetic principle', 'its type of love'][weaveProgress % 3] + '.');
+        }
+        document.querySelectorAll('[data-weave]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var s = parseInt(b.getAttribute('data-weave'), 10);
+            if (weaveProgress < 9 && s === weaveProgress % 3) weaveProgress++;
+            weaveRender();
+          });
+        });
+        resets.weave = function () { weaveProgress = 0; weaveRender(); };
+        weaveRender();
+
+        /* ----- 5 · The 5ñ5 markers -----
+           Taken in rising order, 1 to 5; a marker out of order returns the
+           board to the start. */
+        var markerNext = 1;
+        var markerBtns = document.querySelectorAll('[data-marker]');
+        function markersRender(msg) {
+          markerBtns.forEach(function (b) {
+            b.classList.toggle('lit', parseInt(b.getAttribute('data-marker'), 10) < markerNext);
+          });
+          var done = markerNext > 5;
+          mark('markers', done);
+          setState('markers', done, msg || (done
+            ? 'Aligned ✓ — all five markers taken in their rising order.'
+            : (markerNext === 1 ? 'No markers lit — begin at 1.' : 'Markers lit to ' + (markerNext - 1) + ' — next is ' + markerNext + '.')));
+        }
+        markerBtns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            var n = parseInt(b.getAttribute('data-marker'), 10);
+            if (n === markerNext) { markerNext++; markersRender(); }
+            else { markerNext = 1; markersRender('Out of order — the board returns to the start. Begin again at 1.'); }
+          });
+        });
+        resets.markers = function () { markerNext = 1; markersRender(); };
+        markersRender();
+
+        /* ----- 6 · The training questions -----
+           A rotating round of questions fitting the training program,
+           drawn exactly from the instructional sessions on file: the
+           Coursework Map / Seasonal Overview (The Four Chambers of
+           Physique Engagement), the Academe's To-Shin-Do lesson lists
+           (open courses only, as captured in the To-Shin-Do reference),
+           and the NASM chamber mappings (NASM Coursework Intelligence).
+           Every answer below is the session's own wording — nothing
+           invented. Each round stands six questions; a new round
+           rotates the pool so different questions stand across plays.
+           State is session-local, like every puzzle here. */
+        var QUIZ_POOL = [
+          { src: 'SEASONAL OVERVIEW — THE FOUR CHAMBERS OF PHYSIQUE ENGAGEMENT',
+            q: 'The weekly skeleton that never changes, in every chamber:',
+            opts: ['3 WODs, 3 ķarmæraté™️, 1 rest', '5 WODs, 1 ķarmæraté™️, 1 rest', '2 WODs, 2 ķarmæraté™️, 3 rest'], a: 0 },
+          { src: 'SEASONAL OVERVIEW — THE FOUR CHAMBERS OF PHYSIQUE ENGAGEMENT',
+            q: 'In the year\u2019s moon rhythm, deload weeks land on:',
+            opts: ['Full moons', 'New moons', 'First quarters'], a: 1 },
+          { src: 'SEASONAL OVERVIEW — THE FOUR CHAMBERS OF PHYSIQUE ENGAGEMENT',
+            q: 'The element the Seasonal Overview carries for LiT7:',
+            opts: ['Water \u2014 Knowledge', 'Fire \u2014 Desire', 'Wind \u2014 Action'], a: 2 },
+          { src: 'SEASONAL OVERVIEW — THE FOUR CHAMBERS OF PHYSIQUE ENGAGEMENT',
+            q: 'LiT7\u2019s three phases, as designed:',
+            opts: ['Thaw, Bloom, Pollen', 'Root, Ember, Thaw', 'Kindling, Solstice, Ember Cool'], a: 1 },
+          { src: 'SEASONAL OVERVIEW — THE FOUR CHAMBERS OF PHYSIQUE ENGAGEMENT',
+            q: 'The effort cap carried across all four chambers \u2014 moderate, never above:',
+            opts: ['6/10', '7/10', '8+/10'], a: 2 },
+          { src: 'SEASONAL OVERVIEW — THE FOUR CHAMBERS OF PHYSIQUE ENGAGEMENT',
+            q: 'GrD8\u2019s three training blocks, in order:',
+            opts: ['Thaw, Bloom, Pollen', 'Harvest, Equinox, Ground', 'Root, Ember, Thaw'], a: 0 },
+          { src: 'NASM CHAMBER MAPPINGS — NASM COURSEWORK INTELLIGENCE',
+            q: 'The NASM framework serving LiT7 \u2014 Winter as the foundation block:',
+            opts: ['CPT OPT Phase 2 (strength endurance)', 'CPT OPT Phase 1 (stabilization endurance)', 'CWC coaching process'], a: 1 },
+          { src: 'NASM CHAMBER MAPPINGS — NASM COURSEWORK INTELLIGENCE',
+            q: 'What carries DvN9 \u2014 Summer\u2019s depth while physical intensity is deliberately moderated:',
+            opts: ['CWC stress, sleep, psychological recovery, and mental/emotional tools', 'CPT Phase 5 Power complex-training supersets', 'Business Blueprint sales process'], a: 0 },
+          { src: 'NASM CHAMBER MAPPINGS — NASM COURSEWORK INTELLIGENCE',
+            q: 'The NASM course the mapping keeps outside the chambers:',
+            opts: ['Certified Wellness Coach', 'Weight Loss Specialist', 'Business Blueprint'], a: 2 },
+          { src: 'NASM CHAMBER MAPPINGS — NASM COURSEWORK INTELLIGENCE',
+            q: 'The OPT model, as the NASM sessions summarize it:',
+            opts: ['Three levels, five phases', 'Two levels, five phases', 'Three levels, three phases'], a: 0 },
+          { src: 'NASM CHAMBER MAPPINGS — NASM COURSEWORK INTELLIGENCE',
+            q: 'The Corrective Exercise Continuum, in its recorded order:',
+            opts: ['Lengthen, inhibit, activate, integrate', 'Inhibit, lengthen, activate, integrate', 'Activate, integrate, inhibit, lengthen'], a: 1 },
+          { src: 'NASM CHAMBER MAPPINGS — NASM COURSEWORK INTELLIGENCE',
+            q: 'S\u00B0S \u2014 Fall takes its integration and review structure from:',
+            opts: ['CPT OPT Phase 1 (stabilization endurance)', 'Weight Loss Specialist exercise impact', 'CWC coaching process \u2014 wellness plan, ongoing sessions, and closing out a plan'], a: 2 },
+          { src: 'ACADEME \u2014 TO-SHIN-DO LESSON LISTS (OPEN COURSES ONLY)',
+            q: 'How many lessons does Start Here carry?',
+            opts: ['7 lessons', '9 lessons', '11 lessons'], a: 1 },
+          { src: 'ACADEME \u2014 TO-SHIN-DO LESSON LISTS (OPEN COURSES ONLY)',
+            q: 'One of the three sections of 00 White Belt Knowledge, exactly as listed:',
+            opts: ['Defenses against strikes', 'Earth Flow Drill', 'Training Etiquette and Effective Practices'], a: 2 },
+          { src: 'ACADEME \u2014 TO-SHIN-DO LESSON LISTS (OPEN COURSES ONLY)',
+            q: 'In the rank structure, the Yellow rank carries the element:',
+            opts: ['Earth', 'Water', 'Wind'], a: 0 },
+          { src: 'ACADEME \u2014 TO-SHIN-DO LESSON LISTS (OPEN COURSES ONLY)',
+            q: 'Sessions logged for the Earth rank requirement:',
+            opts: ['70', '60', '100'], a: 1 },
+          { src: 'ACADEME \u2014 TO-SHIN-DO LESSON LISTS (OPEN COURSES ONLY)',
+            q: 'The site rule for course access covers:',
+            opts: ['The current rank only', 'All ranks at once', 'Prior ranks + current rank + one'], a: 2 },
+          { src: 'ACADEME \u2014 TO-SHIN-DO LESSON LISTS (OPEN COURSES ONLY)',
+            q: '01 Earth Knowledge carries how many lessons?',
+            opts: ['15 lessons', '18 lessons', '11 lessons'], a: 0 }
+        ];
+        var QUIZ_ROUND = 6;
+        var quizOffset = 0;
+        var quizAnswered = {};
+        var quizBox = document.getElementById('bcQuiz');
+        function quizRoundItems() {
+          var items = [];
+          for (var i = 0; i < QUIZ_ROUND; i++) items.push(QUIZ_POOL[(quizOffset + i) % QUIZ_POOL.length]);
+          return items;
+        }
+        function quizRender() {
+          if (!quizBox) return;
+          quizBox.textContent = '';
+          quizRoundItems().forEach(function (item, qi) {
+            var wrap = document.createElement('div');
+            wrap.className = 'qz-q';
+            var qt = document.createElement('p');
+            qt.className = 'qz-text';
+            qt.textContent = item.q;
+            var qs = document.createElement('p');
+            qs.className = 'qz-src';
+            qs.textContent = 'SOURCE \u2014 ' + item.src;
+            var qo = document.createElement('div');
+            qo.className = 'qz-opts';
+            var feed = document.createElement('p');
+            feed.className = 'qz-feed';
+            feed.setAttribute('aria-live', 'polite');
+            item.opts.forEach(function (opt, oi) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.textContent = opt;
+              if (quizAnswered[qi] && oi === item.a) { b.classList.add('right'); feed.textContent = 'As recorded \u2713'; feed.classList.add('right'); }
+              b.addEventListener('click', function () {
+                if (quizAnswered[qi]) return;
+                if (oi === item.a) {
+                  quizAnswered[qi] = true;
+                  b.classList.add('right');
+                  feed.textContent = 'As recorded \u2713';
+                  feed.classList.add('right');
+                  quizScore();
+                } else {
+                  feed.textContent = 'Not as the session records it \u2014 try again.';
+                  feed.classList.remove('right');
+                }
+              });
+              qo.appendChild(b);
+            });
+            wrap.appendChild(qt);
+            wrap.appendChild(qs);
+            wrap.appendChild(qo);
+            wrap.appendChild(feed);
+            quizBox.appendChild(wrap);
+          });
+          quizScore();
+        }
+        function quizScore() {
+          var n = 0;
+          for (var k in quizAnswered) if (quizAnswered[k]) n++;
+          var done = n >= QUIZ_ROUND;
+          mark('quiz', done);
+          setState('quiz', done, done
+            ? 'Aligned \u2713 \u2014 the round stands answered exactly as the sessions record it.'
+            : 'Round standing \u2014 ' + n + ' of ' + QUIZ_ROUND + ' answered as recorded.');
+        }
+        var quizNew = document.getElementById('qzNewRound');
+        if (quizNew) quizNew.addEventListener('click', function () {
+          quizOffset = (quizOffset + QUIZ_ROUND) % QUIZ_POOL.length;
+          quizAnswered = {};
+          quizRender();
+        });
+        resets.quiz = function () { quizAnswered = {}; quizRender(); };
+        quizRender();
+        refreshScore();
+      })();
+</script>
+</body>
+</html>

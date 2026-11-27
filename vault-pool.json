@@ -1,0 +1,162 @@
+{
+  "pool": "Legacy Locker Vault build — second house pool, published as data only",
+  "questions": 14,
+  "optionsPerQuestion": 4,
+  "questionsPerRound": 5,
+  "questionsData": [
+    {
+      "q": "In 01 Earth Sessions, what is Earth Session 3 called?",
+      "options": [
+        "Earth Session 1: Hook Punch Defense and Choke Escape",
+        "Earth Session 3: Rear Grab Pull and Low Kick Defense",
+        "Earth Session 5: Tackle Defense",
+        "Earth Session 8: Knife Defense"
+      ],
+      "answer": 1,
+      "source": "01 Earth Sessions — instructional session list on file"
+    },
+    {
+      "q": "Which section of 00 White Belt Knowledge holds “How We Move – Tai Sabaki”?",
+      "options": [
+        "Welcome to To-Shin Do!",
+        "Training Etiquette and Effective Practices",
+        "Foundational To-Shin Do Movements",
+        "White Belt Final Steps"
+      ],
+      "answer": 2,
+      "source": "00 White Belt Knowledge — instructional session list on file"
+    },
+    {
+      "q": "In The Five D's of Self-Defense, which step comes after Defend?",
+      "options": [
+        "Discern",
+        "Deliver",
+        "Disrupt",
+        "Defend"
+      ],
+      "answer": 2,
+      "source": "White Belt Recommended — The Five D's of Self-Defense, on file"
+    },
+    {
+      "q": "01 Earth Knowledge — Escaping Body Grabs includes which defense?",
+      "options": [
+        "Hook Punch Defense",
+        "Lapel Grab Defense",
+        "Kick Defense",
+        "Earth Flow Drill"
+      ],
+      "answer": 1,
+      "source": "01 Earth Knowledge — instructional session list on file"
+    },
+    {
+      "q": "Which seasonal chamber is Winter, Root & Ember (Nov 17, 2026–Feb 14, 2027)?",
+      "options": [
+        "GrD8",
+        "DvN9",
+        "S°S",
+        "LiT7"
+      ],
+      "answer": 3,
+      "source": "Seasonal Overview / Coursework Map — chambers on record"
+    },
+    {
+      "q": "GrD8 is which season and theme?",
+      "options": [
+        "Winter, Root & Ember",
+        "Spring, Thaw & Bloom",
+        "Summer, Fire & Flow",
+        "Fall, Harvest & Ground"
+      ],
+      "answer": 1,
+      "source": "Seasonal Overview / Coursework Map — chambers on record"
+    },
+    {
+      "q": "In the To-Shin-Do rank structure, Blue Belt corresponds to which element?",
+      "options": [
+        "Earth",
+        "Fire",
+        "Water",
+        "Wind"
+      ],
+      "answer": 2,
+      "source": "Rank structure — instructional record on file"
+    },
+    {
+      "q": "How many sessions does the site require logged for the Earth rank?",
+      "options": [
+        "60",
+        "70",
+        "80",
+        "90"
+      ],
+      "answer": 0,
+      "source": "Rank requirements — instructional record on file"
+    },
+    {
+      "q": "For Earth, the Creed and Code of Mindful Action is memorized to which sections?",
+      "options": [
+        "1–5",
+        "1–8",
+        "1–11",
+        "1–2"
+      ],
+      "answer": 3,
+      "source": "Rank requirements — instructional record on file"
+    },
+    {
+      "q": "What is lesson 2 of 00 White Belt Sessions?",
+      "options": [
+        "What are Sessions?",
+        "The To-Shin Do Student Creed",
+        "Log a White Belt Session",
+        "White Belt – Session 1"
+      ],
+      "answer": 1,
+      "source": "00 White Belt Sessions — instructional session list on file"
+    },
+    {
+      "q": "Which three Sadhguru practices are woven into the seasonal fitness cycles?",
+      "options": [
+        "Isha Kriya, Yoga Namaskar, and Upa Yoga",
+        "Isha Kriya, Yoga Namaskar, and Tai Sabaki",
+        "Yoga Namaskar, Upa Yoga, and Earth Flow",
+        "Isha Kriya, Upa Yoga, and Rolling Skills"
+      ],
+      "answer": 0,
+      "source": "Seasonal fitness cycles — Sadhguru practice layer on record"
+    },
+    {
+      "q": "How many courses does the NASM account on file hold (access to Feb 2, 2030)?",
+      "options": [
+        "4 courses",
+        "9 courses",
+        "5 courses",
+        "18 courses"
+      ],
+      "answer": 2,
+      "source": "NASM account record on file — chamber coursework mapping"
+    },
+    {
+      "q": "In Rolling Skills (James Norris), what is lesson 5?",
+      "options": [
+        "Forward Rock-Over",
+        "Balance Point",
+        "Forward Roll",
+        "Sideways Roll"
+      ],
+      "answer": 2,
+      "source": "Yellow/Earth Recommended — Rolling Skills, on file"
+    },
+    {
+      "q": "Which equipment does the Ninja Gear List state for the Yellow rank?",
+      "options": [
+        "None",
+        "Black uniform, blue belt, targets/shield",
+        "Kusari fundo",
+        "Training knife suggested"
+      ],
+      "answer": 3,
+      "source": "Ninja Gear List by rank — instructional record on file"
+    }
+  ]
+}

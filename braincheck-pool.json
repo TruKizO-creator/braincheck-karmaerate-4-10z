@@ -1,0 +1,188 @@
+{
+  "pool": "Braincheck — ķarmæraté™️ 4-10z (COMMANDPOST build)",
+  "questions": 18,
+  "optionsPerQuestion": 3,
+  "questionsPerRound": 6,
+  "questionsData": [
+    {
+      "src": "SEASONAL OVERVIEW — THE FOUR CHAMBERS OF PHYSIQUE ENGAGEMENT",
+      "q": "The weekly skeleton that never changes, in every chamber:",
+      "opts": [
+        "3 WODs, 3 ķarmæraté™️, 1 rest",
+        "5 WODs, 1 ķarmæraté™️, 1 rest",
+        "2 WODs, 2 ķarmæraté™️, 3 rest"
+      ],
+      "a": 0
+    },
+    {
+      "src": "SEASONAL OVERVIEW — THE FOUR CHAMBERS OF PHYSIQUE ENGAGEMENT",
+      "q": "In the year’s moon rhythm, deload weeks land on:",
+      "opts": [
+        "Full moons",
+        "New moons",
+        "First quarters"
+      ],
+      "a": 1
+    },
+    {
+      "src": "SEASONAL OVERVIEW — THE FOUR CHAMBERS OF PHYSIQUE ENGAGEMENT",
+      "q": "The element the Seasonal Overview carries for LiT7:",
+      "opts": [
+        "Water — Knowledge",
+        "Fire — Desire",
+        "Wind — Action"
+      ],
+      "a": 2
+    },
+    {
+      "src": "SEASONAL OVERVIEW — THE FOUR CHAMBERS OF PHYSIQUE ENGAGEMENT",
+      "q": "LiT7’s three phases, as designed:",
+      "opts": [
+        "Thaw, Bloom, Pollen",
+        "Root, Ember, Thaw",
+        "Kindling, Solstice, Ember Cool"
+      ],
+      "a": 1
+    },
+    {
+      "src": "SEASONAL OVERVIEW — THE FOUR CHAMBERS OF PHYSIQUE ENGAGEMENT",
+      "q": "The effort cap carried across all four chambers — moderate, never above:",
+      "opts": [
+        "6/10",
+        "7/10",
+        "8+/10"
+      ],
+      "a": 2
+    },
+    {
+      "src": "SEASONAL OVERVIEW — THE FOUR CHAMBERS OF PHYSIQUE ENGAGEMENT",
+      "q": "GrD8’s three training blocks, in order:",
+      "opts": [
+        "Thaw, Bloom, Pollen",
+        "Harvest, Equinox, Ground",
+        "Root, Ember, Thaw"
+      ],
+      "a": 0
+    },
+    {
+      "src": "NASM CHAMBER MAPPINGS — NASM COURSEWORK INTELLIGENCE",
+      "q": "The NASM framework serving LiT7 — Winter as the foundation block:",
+      "opts": [
+        "CPT OPT Phase 2 (strength endurance)",
+        "CPT OPT Phase 1 (stabilization endurance)",
+        "CWC coaching process"
+      ],
+      "a": 1
+    },
+    {
+      "src": "NASM CHAMBER MAPPINGS — NASM COURSEWORK INTELLIGENCE",
+      "q": "What carries DvN9 — Summer’s depth while physical intensity is deliberately moderated:",
+      "opts": [
+        "CWC stress, sleep, psychological recovery, and mental/emotional tools",
+        "CPT Phase 5 Power complex-training supersets",
+        "Business Blueprint sales process"
+      ],
+      "a": 0
+    },
+    {
+      "src": "NASM CHAMBER MAPPINGS — NASM COURSEWORK INTELLIGENCE",
+      "q": "The NASM course the mapping keeps outside the chambers:",
+      "opts": [
+        "Certified Wellness Coach",
+        "Weight Loss Specialist",
+        "Business Blueprint"
+      ],
+      "a": 2
+    },
+    {
+      "src": "NASM CHAMBER MAPPINGS — NASM COURSEWORK INTELLIGENCE",
+      "q": "The OPT model, as the NASM sessions summarize it:",
+      "opts": [
+        "Three levels, five phases",
+        "Two levels, five phases",
+        "Three levels, three phases"
+      ],
+      "a": 0
+    },
+    {
+      "src": "NASM CHAMBER MAPPINGS — NASM COURSEWORK INTELLIGENCE",
+      "q": "The Corrective Exercise Continuum, in its recorded order:",
+      "opts": [
+        "Lengthen, inhibit, activate, integrate",
+        "Inhibit, lengthen, activate, integrate",
+        "Activate, integrate, inhibit, lengthen"
+      ],
+      "a": 1
+    },
+    {
+      "src": "NASM CHAMBER MAPPINGS — NASM COURSEWORK INTELLIGENCE",
+      "q": "S°S — Fall takes its integration and review structure from:",
+      "opts": [
+        "CPT OPT Phase 1 (stabilization endurance)",
+        "Weight Loss Specialist exercise impact",
+        "CWC coaching process — wellness plan, ongoing sessions, and closing out a plan"
+      ],
+      "a": 2
+    },
+    {
+      "src": "ACADEME — TO-SHIN-DO LESSON LISTS (OPEN COURSES ONLY)",
+      "q": "How many lessons does Start Here carry?",
+      "opts": [
+        "7 lessons",
+        "9 lessons",
+        "11 lessons"
+      ],
+      "a": 1
+    },
+    {
+      "src": "ACADEME — TO-SHIN-DO LESSON LISTS (OPEN COURSES ONLY)",
+      "q": "One of the three sections of 00 White Belt Knowledge, exactly as listed:",
+      "opts": [
+        "Defenses against strikes",
+        "Earth Flow Drill",
+        "Training Etiquette and Effective Practices"
+      ],
+      "a": 2
+    },
+    {
+      "src": "ACADEME — TO-SHIN-DO LESSON LISTS (OPEN COURSES ONLY)",
+      "q": "In the rank structure, the Yellow rank carries the element:",
+      "opts": [
+        "Earth",
+        "Water",
+        "Wind"
+      ],
+      "a": 0
+    },
+    {
+      "src": "ACADEME — TO-SHIN-DO LESSON LISTS (OPEN COURSES ONLY)",
+      "q": "Sessions logged for the Earth rank requirement:",
+      "opts": [
+        "70",
+        "60",
+        "100"
+      ],
+      "a": 1
+    },
+    {
+      "src": "ACADEME — TO-SHIN-DO LESSON LISTS (OPEN COURSES ONLY)",
+      "q": "The site rule for course access covers:",
+      "opts": [
+        "The current rank only",
+        "All ranks at once",
+        "Prior ranks + current rank + one"
+      ],
+      "a": 2
+    },
+    {
+      "src": "ACADEME — TO-SHIN-DO LESSON LISTS (OPEN COURSES ONLY)",
+      "q": "01 Earth Knowledge carries how many lessons?",
+      "opts": [
+        "15 lessons",
+        "18 lessons",
+        "11 lessons"
+      ],
+      "a": 0
+    }
+  ]
+}
