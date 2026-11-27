@@ -4,7 +4,7 @@ A small game: five mind puzzles and a rotating round of training questions, draw
 
 Free 🆓 · Open sourced — a toy of the Wealth Artisan. No locked access required; open from the start.
 
-Contact is restricted — no contact information is published with this game.
+Contact is restricted to one email — accountablez@moneymedic.net, provided for contact in GitHub. No other contact information is published with this game.
 
 To run it: open `index.html` in a web browser. Nothing to install, no build step, no server.
 
